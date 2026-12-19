@@ -240,7 +240,7 @@ static PyMethodDef methods[] = {
 static struct PyModuleDef py_module = {
     PyModuleDef_HEAD_INIT,
     STR2(PY_MODULE_NAME),
-    NULL,
+    "C backend for Dobble deck generation",
     -1,
     methods
 };

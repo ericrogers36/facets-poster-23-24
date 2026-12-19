@@ -5,14 +5,22 @@ import dobble
 import itertools
 import timeit
 
-def test_generator(q, cdobble=False):
-    print(f"q = {q}: ", end="", flush=True)
-
+def time_generator(q, cdobble=False):
     start = timeit.default_timer()
     d = dobble.DobbleDeck(q, cdobble=cdobble)
     delta_t = timeit.default_timer() - start
 
-    print(f"generated in {round(delta_t, 4)} seconds... ", end="", flush=True)
+    return (d, delta_t)
+
+def test_generator(q, cdobble=False, log=False):
+    if log:
+        print(f"q = {q}: ", end="", flush=True)
+
+    print("timing")
+    d, delta_t = time_generator(q, cdobble)
+
+    if log:
+        print(f"generated in {round(delta_t, 4)} seconds... ", end="", flush=True)
 
     assert(len(d) == q**2+q+1)
 
@@ -27,20 +35,21 @@ def test_generator(q, cdobble=False):
             n_same += n in c2
         assert(n_same == 1)
 
-    print(f" passed checks")
+    if log:
+        print(f" passed checks")
 
-    return
+    return delta_t
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--cdobble", action="store_true", help="use C backend rather than Python (+Sympy)")
-    parser.add_argument("--primes", action="store_true", help="only test prime qs")
-    parser.add_argument("--prime-powers", action="store_true", help="only test prime power qs")
-    parser.add_argument("--single-q", type=int, help="only test prime power qs")
-    args = parser.parse_args()
-
     primes = [2, 3, 5, 7, 11, 13, 17, 23, 29, 31]
     prime_powers = [4, 8, 9, 16, 27, 32]
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--cdobble", action="store_true", help="use C backend rather than Python (+Sympy)")
+    parser.add_argument("--primes", action="store_true", help="only test example prime qs ("+str(primes)[1:-1]+")")
+    parser.add_argument("--prime-powers", action="store_true", help="only test example prime power qs ("+str(prime_powers)[1:-1]+")")
+    parser.add_argument("--single-q", type=int, help="only test a single value of q")
+    args = parser.parse_args()
 
     qs = primes+prime_powers
 
@@ -56,7 +65,7 @@ if __name__ == "__main__":
 
     for q in qs:
         try:
-            delta_t = test_generator(q, cdobble=args.cdobble)
+            delta_t = test_generator(q, cdobble=args.cdobble, log=True)
         except KeyboardInterrupt:
             print("keyboard interrupt")
             exit(130)

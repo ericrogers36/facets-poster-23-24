@@ -7,11 +7,11 @@ SO_NAME = cdobble.so
 
 PY_VERSION = $(shell python3 --version | grep -Po "\d+\.\d+")
 
-$(SO_NAME): dobblegen.c poly.o
-	$(CC) $(CFLAGS) -o $(SO_NAME) -I/usr/include/python$(PY_VERSION) -fPIC -shared -DPY_MOD=1 $(LDFLAGS) -lpython$(PY_VERSION) dobblegen.c frac.o poly.o
+$(SO_NAME): cdobble.c poly.o
+	$(CC) $(CFLAGS) -o $(SO_NAME) -I/usr/include/python$(PY_VERSION) -fPIC -shared -DPY_MOD=1 $(LDFLAGS) -lpython$(PY_VERSION) cdobble.c frac.o poly.o
 
-$(BIN_NAME): dobblegen.c poly.o
-	$(CC) $(CFLAGS) -o $(BIN_NAME) $(LDFLAGS) dobblegen.c frac.o poly.o
+$(BIN_NAME): cdobble.c poly.o
+	$(CC) $(CFLAGS) -o $(BIN_NAME) $(LDFLAGS) cdobble.c frac.o poly.o
 
 frac.o: frac.c frac.h
 	$(CC) -c $(CFLAGS) frac.c
